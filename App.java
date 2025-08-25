@@ -4,107 +4,109 @@ import javax.swing.JOptionPane;
 
 public class App {
     public static void main(String args[]) {
-        ArrayList<Cuenta> cuentas = new ArrayList<Cuenta>();
+        ArrayList<Usuario> usuarios = new ArrayList<>();
         String menu = """
-                1. Crear cuenta
-                2. Mostrar todas las cuentas
-                3. Mostrar cuenta
-                4. Actualizar cuenta
-                5. Eliminar cuenta
-                6. Salir
+                1. Registrar usuario
+                2. Iniciar sesión
+                3. Salir
                 """;
         int opcion = 0;
         do {
-            opcion = Integer.parseInt(JOptionPane.showInputDialog(menu));
+            opcion = Integer.parseInt(JOptionPane.showInputDialog("Ingrese la opción deseada \n" + menu));
             switch (opcion) {
                 case 1:
-                    String numeroCuenta = JOptionPane.showInputDialog("Ingrese el numero de cuenta");
-                    String contrasenha = JOptionPane.showInputDialog("Ingrese la contraseña");
-                    double saldoInicial = Double.parseDouble(JOptionPane.showInputDialog("Ingrese el saldo inicial"));
-                    double interesAnual = 0.1;
-                    Cuenta cuentaNueva = new Cuenta(numeroCuenta, contrasenha, saldoInicial, interesAnual);
-                    cuentas.add(cuentaNueva);
+                    String cedula = JOptionPane.showInputDialog("Ingrese cedula");
+                    String nombre = JOptionPane.showInputDialog("Ingrese nombre");
+                    String apellido = JOptionPane.showInputDialog("Ingrese apellido");
+                    String fechaNacimeinto = JOptionPane.showInputDialog("Ingrese fecha de nacimiento");
+                    String correo = JOptionPane.showInputDialog("Ingrese correo");
+                    String contrasenha = JOptionPane.showInputDialog("Ingrese contraseña");
+                    Usuario nuevoUsuario = new Usuario();
+                    nuevoUsuario.setCedula(cedula);
+                    nuevoUsuario.setNombre(nombre);
+                    nuevoUsuario.setApellido(apellido);
+                    nuevoUsuario.setFechaNacimiento(fechaNacimeinto);
+                    nuevoUsuario.setCorreo(correo);
+                    nuevoUsuario.setContrasenha(contrasenha);
+                    usuarios.add(nuevoUsuario);
                     break;
                 case 2:
-                    String cuentasString = "";
-                    for (Cuenta cuentaAuxiliar : cuentas) {
-                        cuentasString += cuentaAuxiliar + "\n";
-                    }
-                    /*
-                     * for (int i = 0; i < cuentas.size(); i++) {
-                     * cuentasString += cuentas.get(i) + "\n";
-                     * }
-                     */
-                    JOptionPane.showMessageDialog(null, cuentasString);
-                    break;
-                case 3:
-                    String numeroCuentaBuscar = JOptionPane.showInputDialog("Ingrese el numero de cuenta a buscar");
-                    boolean encontrado = false;
-                    for (Cuenta cuentaAuxiliar : cuentas) {
-                        if (cuentaAuxiliar.getNumeroCuenta().equals(numeroCuentaBuscar)) {
-                            JOptionPane.showMessageDialog(null, cuentaAuxiliar);
-                            encontrado = true;
+                    String correoLogin = JOptionPane.showInputDialog("Ingrese el correo");
+                    String contrasenhaLogin = JOptionPane.showInputDialog("Ingrese la contraseña");
+                    boolean isLogged = false;
+                    for (Usuario usuario : usuarios) {
+                        if (usuario.getCorreo().equals(correoLogin)
+                                && usuario.getContrasenha().equals(contrasenhaLogin)) {
+                            isLogged = true;
+                            String menuUsuario = """
+                                    1. Crear cuenta
+                                    2. ver cuentas
+                                    3. consignar
+                                    4. retirar
+                                    5. salir
+                                    """;
+                            int opcionUsuario = 0;
+                            do {
+                                opcionUsuario = Integer.parseInt(JOptionPane.showInputDialog(menuUsuario));
+                                switch (opcionUsuario) {
+                                    case 1:
+                                        double saldoIncial = Double.parseDouble(JOptionPane.showInputDialog("Ingrese el saldo inicial"));
+                                        double interesAnual = Double.parseDouble(JOptionPane.showInputDialog("Ingrese el interes anual"));
+                                        Cuenta cuenta = new Cuenta(saldoIncial, interesAnual);
+                                        usuario.getCuentas().add(cuenta);
+                                        break;
+                                    case 2:
+                                    String cuentasInfo = "";
+                                        for (Cuenta cuentaAux : usuario.getCuentas()) {
+                                            cuentasInfo+=cuentaAux+"\n";
+                                        }
+                                        JOptionPane.showMessageDialog(null,cuentasInfo);
+                                        break;
+                                    case 3:
+                                    int numeroCuentaConsignar = Integer.parseInt(JOptionPane.showInputDialog("Ingrese el numero de cuenta a consignar"));
+                                    double valorConsignar = Double.parseDouble(JOptionPane.showInputDialog("Ingrese el valor a consignar"));
+                                    boolean existeCuenta = false;
+                                    for (Cuenta cuentaAux : usuario.getCuentas()) {
+                                        if (cuentaAux.getNumeroCuenta() == numeroCuentaConsignar) {
+                                            existeCuenta = true;
+                                            cuentaAux.setSaldo(valorConsignar);
+                                        }
+                                    }
+
+                                        break;
+                                    case 4:
+                                    int numeroCuentaRetirar = Integer.parseInt(JOptionPane.showInputDialog("Ingrese el numero de cuenta a retirar"));
+                                    double valorRetirar = Double.parseDouble(JOptionPane.showInputDialog("Ingrese el valor a retirar"));
+                                    boolean existeCuentaRetirar = false;
+                                    for (Cuenta cuentaAux : usuario.getCuentas()) {
+                                        if (cuentaAux.getNumeroCuenta() == numeroCuentaRetirar) {
+                                            existeCuentaRetirar = true;
+                                            cuentaAux.retirar(valorRetirar);
+                                        }
+                                    }
+                                    
+                                        break;
+
+
+                                    default:
+
+                                        break;
+                                }
+
+                            } while (opcionUsuario!=5);
                         }
+                    }
+                    if (!isLogged) {
+                        JOptionPane.showMessageDialog(null, "Usuario no encontrado, verifique sus credenciales");
                     }
 
-                    if (!encontrado)
-                        JOptionPane.showMessageDialog(null, "Cuenta no encontrada");
+                    break;
 
-                    break;
-                case 4:
-                    String numeroCuentaActualizar = JOptionPane.showInputDialog("Ingrese el numero de cuenta a buscar");
-                    boolean encontradoActualizar = false;
-                    for (Cuenta cuentaAuxiliar : cuentas) {
-                        if (cuentaAuxiliar.getNumeroCuenta().equals(numeroCuentaActualizar)) {
-                            int rtaConsignarRetirar = Integer.parseInt(JOptionPane.showInputDialog("""
-                                    1. Retirar
-                                    2. Consignar
-                                    """));
-                            if (rtaConsignarRetirar == 1) {
-                                double cantidadRetirar = Double
-                                        .parseDouble(JOptionPane.showInputDialog("Ingrese la cantidad a retirar"));
-                                String resultadoRetiro = cuentaAuxiliar.retirar(cantidadRetirar);
-                                JOptionPane.showMessageDialog(null, resultadoRetiro);
-                            } else if (rtaConsignarRetirar == 2) {
-                                double cantidadConsignar = Double
-                                        .parseDouble(JOptionPane.showInputDialog("Ingrese la cantidad a consignar"));
-                                cuentaAuxiliar.setSaldo(cantidadConsignar);
-                            }
-                        }
-                    }
-                    break;
-                case 5:
-                    String numeroCuentaEliminar = JOptionPane.showInputDialog("Ingrese el numero de cuenta a eliminar");
-                    
-                    boolean encontradoEliminar = false;
-                    for (int i = 0; i < cuentas.size(); i++) {
-                        if (cuentas.get(i).getNumeroCuenta().equals(numeroCuentaEliminar)) {
-                            encontradoEliminar = true;
-                            String contrasenhaCuentaEliminar = JOptionPane
-                            .showInputDialog("Ingrese la contraseña de la cuenta a eliminar");
-                            if (cuentas.get(i).getContrasenha().equals(contrasenhaCuentaEliminar)) {
-                                cuentas.remove(i);
-                                JOptionPane.showMessageDialog(null, "La cuenta se eliminó");
-                            }else{
-                                JOptionPane.showMessageDialog(null, "La contraseña es incorrecta");
-                            }
-                        }
-                    }
-                    if (!encontradoEliminar) {
-                        JOptionPane.showMessageDialog(null, "La cuenta no se encontró");
-                    }
-                    break;
                 default:
                     break;
             }
-        } while (opcion != 6);
-        /*
-         * Cuenta cuentaClaudia = new Cuenta("123", "234", 20000, 0.05);
-         * JOptionPane.showMessageDialog(null,cuentaClaudia.verSaldo());
-         * JOptionPane.showMessageDialog(null,cuentaClaudia.retirar(50000));
-         */
 
-        // Cuenta cuentaSergio = new Cuenta("789", "admin", 100000,0.02);
-        // JOptionPane.showMessageDialog(null, cuentaSergio);
+        } while (opcion != 3);
+
     }
 }

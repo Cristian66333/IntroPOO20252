@@ -1,8 +1,8 @@
 import javax.swing.JOptionPane;
 
 public class Cuenta {
-    private String numeroCuenta;
-    private String contrasenha;
+    private static int contador = 0;
+    private int numeroCuenta;
     private double saldo;
     private double interesAnual;
 
@@ -10,27 +10,19 @@ public class Cuenta {
 
     }
 
-    public Cuenta(String numeroCuenta, String contrasenha, double saldoInicial, double interesAnual) {
-        this.numeroCuenta = numeroCuenta;
-        this.contrasenha = contrasenha;
+    public Cuenta(double saldoInicial, double interesAnual) {
         this.saldo = saldoInicial;
         this.interesAnual = interesAnual;
+        this.contador = this.contador+1;
+        this.numeroCuenta = this.contador;
     }
 
-    public String getNumeroCuenta() {
+    public int getNumeroCuenta() {
         return numeroCuenta;
     }
 
-    public void setNumeroCuenta(String numeroCuenta) {
+    public void setNumeroCuenta(int numeroCuenta) {
         this.numeroCuenta = numeroCuenta;
-    }
-
-    public String getContrasenha() {
-        return contrasenha;
-    }
-
-    public void setContrasenha(String contrasenha) {
-        this.contrasenha = contrasenha;
     }
 
     public double getSaldo() {
